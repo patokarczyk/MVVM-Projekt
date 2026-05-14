@@ -1,0 +1,61 @@
+﻿<UserControl 
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:SchoolManagement.Views.All"
+             xmlns:All="clr-namespace:SchoolManagement.ViewModels.All" x:Class="SchoolManagement.Views.All.EventParticipantsView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <d:UserControl.DataContext>
+        <All:EventParticipantsViewModel/>
+    </d:UserControl.DataContext>
+    <StackPanel>
+
+        <GroupBox Header="Filters">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Grid.Column="0" Content="Search"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                <Label Grid.Row="0" Grid.Column="2" Content="School Events"/>
+                <ComboBox  Grid.Row="0" Grid.Column="3" ItemsSource="{Binding SchoolEvents}" SelectedItem="{Binding SelectedSchoolEvents, ValidatesOnDataErrors=True}" DisplayMemberPath="Value" SelectedValuePath="Id"/>
+                <Label Grid.Row="1" Grid.Column="0" Content="Students"/>
+                <Button Grid.Row="1" Grid.Column="1" Content="{Binding SelectedStudentName}" Command="{Binding SelectStudentCommand}"/>
+            </Grid>
+        </GroupBox>
+
+        <ToolBar>
+
+            <Button Margin="10 0" Content="Select" Command="{Binding HandleSelectionCommand}"/>
+
+            <Button Margin="10 0" Content="Add new" Command="{Binding AddCommand}"/>
+
+            <Button Margin="10 0" Content="Delete" Command="{Binding DeleteCommand}"/>
+
+            <Button Margin="10 0" Content="Refresh" Command="{Binding RefreshCommand}"/>
+
+        </ToolBar>
+        <DataGrid AutoGenerateColumns="False" ItemsSource="{Binding Models}" IsReadOnly="True" SelectedItem="{Binding SelectedModel, Mode=TwoWay }">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="EventID" Binding="{Binding EventId}"/>
+                <DataGridTextColumn Header="Event Name" Binding="{Binding EventName}"/>
+                <DataGridTextColumn Header="StudentID" Binding="{Binding StudentId}"/>
+                <DataGridTextColumn Header="Student Name" Binding="{Binding StudentName}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </StackPanel>
+
+
+</UserControl>
